@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — a fisher's ledger</title>
+<meta name="description" content="Lantern Tide: a complete harbour fishing game. Cast, read the bite, fight the tension, and keep the day ledger.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <span class="brand-lamp" aria-hidden="true"></span>
+    <div>
+      <h1>Lantern Tide</h1>
+      <p>a fisher's ledger</p>
+    </div>
+  </div>
+  <div id="day-clock" class="clock-chip" title="Day and harbour time">
+    <span id="clock-day">Day 1</span>
+    <strong id="clock-time">06:12</strong>
+    <span id="clock-phase">Dawn</span>
+  </div>
+  <div class="top-stats">
+    <div class="stat"><span class="stat-label">Coins</span><strong id="stat-coins">40</strong></div>
+    <div class="stat"><span class="stat-label">Caught today</span><strong id="stat-count">0</strong></div>
+    <div class="stat"><span class="stat-label">Day's worth</span><strong id="stat-worth">0</strong></div>
+    <button id="sound-toggle" type="button" title="Toggle sound (M)">Sound on</button>
+  </div>
+</header>
+
+<main>
+  <section id="stage" aria-label="Fishing scene">
+    <canvas id="harbour" width="896" height="632"></canvas>
+
+    <div id="fight-meter" hidden>
+      <div class="fight-head">
+        <span id="fight-fish">Something is on the line</span>
+        <span id="fight-run" hidden>IT RUNS — ease off!</span>
+      </div>
+      <div class="tension-track" aria-label="Line tension">
+        <div class="tension-zones"></div>
+        <div id="tension-needle"></div>
+      </div>
+      <div class="fight-foot">
+        <span id="tension-label">Tension: safe</span>
+        <span id="fight-distance">18 m of line out</span>
+      </div>
+    </div>
+
+    <div id="power-meter" hidden>
+      <span>Cast power</span>
+      <div class="power-track"><div id="power-fill"></div></div>
+    </div>
+
+    <div id="catch-card" hidden role="status"></div>
+    <div id="prompt" role="status">Move the mouse to aim · hold <b>Space</b> or mouse to charge the cast, release to throw</div>
+  </section>
+
+  <aside id="sidebar">
+    <nav id="spot-picker" aria-label="Fishing spots"></nav>
+
+    <div class="tabs" role="tablist">
+      <button id="tab-ledger" type="button" role="tab" aria-selected="true">Day Ledger</button>
+      <button id="tab-shop" type="button" role="tab" aria-selected="false">Harbour Shop</button>
+    </div>
+
+    <section id="panel-ledger" aria-label="Day ledger">
+      <div id="ledger-summary"></div>
+      <h2>Catch log</h2>
+      <ol id="catch-log"></ol>
+      <p id="log-empty">No catches yet today. The lanterns are lit and the water is waiting.</p>
+    </section>
+
+    <section id="panel-shop" aria-label="Harbour shop" hidden>
+      <p class="shop-note">Gear changes the fishing: rods cast farther and forgive hook timing,
+      lines hold more tension, bait draws rarer fish.</p>
+      <div id="shop-list"></div>
+    </section>
+
+    <footer id="controls-help">
+      <p><b>Aim</b> mouse / ← → &nbsp; <b>Cast</b> hold + release Space &nbsp;
+      <b>Hook</b> Space on the <span class="bang">!</span> &nbsp;
+      <b>Reel</b> hold Space, ease off on runs &nbsp; <b>Spots</b> 1 2 3 &nbsp; <b>Sound</b> M</p>
+    </footer>
+  </aside>
+</main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
